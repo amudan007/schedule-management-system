@@ -1,0 +1,183 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f6fa;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+
+.sidebar {
+  width: 240px;
+  background-color: white;
+  padding: 25px 15px;
+  border-right: 1px solid #ddd;
+}
+
+.sidebar h2 {
+  color: #0f1013;
+  margin-bottom: 35px;
+  font-size: 20px;
+}
+
+.sidebar button {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 10px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 15px;
+  border-radius: 6px;
+}
+
+.sidebar button:hover {
+  background-color: #e9edff;
+  color: #101011;
+}
+
+/* Main Content */
+
+.main {
+  flex: 1;
+  padding: 35px;
+}
+
+.main h2 {
+  margin-bottom: 30px;
+}
+
+.main h1 {
+  margin-bottom: 12px;
+  color: #333;
+}
+
+/* Dashboard */
+
+.dashboard {
+  margin-top: 20px;
+}
+
+.welcome {
+  background-color: #0e0e0f;
+  color: white;
+  padding: 30px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.welcome h1 {
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #e0e5ff;
+}
+
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+}
+
+.card h3 {
+  color: #777;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.card h1 {
+  color: #131418;
+  font-size: 30px;
+}
+
+
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+.welcome p {
+  margin-bottom: 20px;
+  color: #f5f3f3;
+}
+
+/* Today's Schedule */
+
+.today-page > p {
+  color: #777;
+  margin-top: 8px;
+  margin-bottom: 25px;
+}
+
+.task-input {
+  display: flex;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.task-input input {
+  flex: 1;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+  font-size: 14px;
+}
+
+.task-input input:focus {
+  border-color: #111;
+}
+
+.task-input button {
+  padding: 12px 22px;
+  background: #111;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.task-list {
+  background: white;
+  padding: 25px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.task-list h2 {
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.task-item {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  font-size: 15px;
+}
+
