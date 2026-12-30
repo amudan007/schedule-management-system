@@ -6,13 +6,24 @@ function App() {
 
   const [page, setPage] = useState('Dashboard');
   const [task, setTask] = useState('');
-
+  const [date, setDate] = useState('');
+  const [time, setTime] = useState('');
   const [tasks, setTasks] = useState(() => {
   return JSON.parse(localStorage.getItem('tasks')) || [];
   });
   useEffect(() => {
   localStorage.setItem('tasks', JSON.stringify(tasks));
   }, [tasks]);
+  
+  const today = new Date().toISOString().split('T')[0];
+  const todayTasks = tasks.filter((item) => item.date === today);
+  const upcomingTasks = tasks.filter((item) => item.date > today);
+  const completedTasks = tasks.filter((item) => item.completed === true);
+
+  const totalTasks = tasks.length;
+  const todaysTaskCount = todayTasks.length;
+  const completedTaskCount = completedTasks.length;
+  const upcomingTaskCount = upcomingTasks.length;
 
   function addTask() {
   if (task.trim() === '') {
@@ -21,12 +32,28 @@ function App() {
   }
 
   setTasks([...tasks, {
-    id: Date.now(),
-    title: task,
-    completed: false
+  id: Date.now(),
+  title: task,
+  date: date,
+  time: time,
+  completed: false
   }]);
 
   setTask('');
+  setDate('');
+  setTime('');
+}
+function completeTask(id) {
+  setTasks(
+    tasks.map((item) =>
+      item.id === id
+        ? { ...item, completed: !item.completed }
+        : item
+    )
+  );
+}
+function deleteTask(id) {
+  setTasks(tasks.filter((item) => item.id !== id));
 }
 
   return (
@@ -63,26 +90,26 @@ function App() {
         {page === "Dashboard" && (
           <div className = "dashboard">
             <div className = "welcome">
-              <h2>Welcome Buddy!</h2>
+              <h2>Hi Buddy!</h2>
               <p>Manage all your Tasks</p>
               <h4>{new Date().toDateString()}</h4>
             </div>
             <div className = "cards">
               <div className = "card">
                 <h2>Total Tasks</h2>
-                <p>2</p>
+                <p>{totalTasks}</p>
               </div>
                <div className = "card">
                 <h2>Today's Tasks</h2>
-                <p>Today's Schedule Page</p>
+                <p>{todaysTaskCount}</p>
               </div>
               <div className = "card">
                 <h2>Upcoming Tasks</h2>
-                <p>3</p>
+                <p>{upcomingTaskCount}</p>
               </div>
               <div className = "card">
                 <h2>Completed Tasks</h2>
-                <p>4</p>
+                <p>{completedTaskCount}</p>
               </div>
               
             </div>
@@ -96,28 +123,53 @@ function App() {
     <p>Organize and manage your daily tasks.</p>
 
     <div className="task-input">
-      <input
-        type="text"
-        placeholder="Enter your task..."
-        value={task}
-        onChange={(e) => setTask(e.target.value)}
-        onKeyDown={(e) => e.key === 'Enter' && addTask()}
-      />
+    <input
+    type="text"
+    placeholder="Enter your task..."
+    value={task}
+    onChange={(e) => setTask(e.target.value)}
+    />
 
-      <button onClick={addTask}>Add Task</button>
+    <input
+    type="date"
+    value={date}
+    onChange={(e) => setDate(e.target.value)}
+    />
+
+    <input
+    type="time"
+    value={time}
+    onChange={(e) => setTime(e.target.value)}
+    />
+
+    <button onClick={addTask}>Add Task</button>
     </div>
 
     <div className="task-list">
       <h2>My Tasks</h2>
 
-      {tasks.length === 0 ? (
-        <p>No tasks added yet!</p>
-      ) : (
-        tasks.map((item) => (
-          <div className="task-item" key={item.id}>
-            <span>{item.title}</span>
-          </div>
-        ))
+      {todayTasks.length === 0 ? (
+        <p>No tasks scheduled for today!</p>
+        ) : (
+        todayTasks.map((item) => (
+        <div className="task-item" key={item.id}>
+        <input
+        type="checkbox"
+        checked={item.completed}
+        onChange={() => completeTask(item.id)}
+        />
+
+        <span className={item.completed ? 'completed' : ''}>
+        {item.title}
+        </span>
+
+        <small>{item.time}</small>
+
+        <button onClick={() => deleteTask(item.id)}>
+        Delete
+        </button>
+      </div>
+      ))
       )}
 
     </div>
@@ -126,17 +178,73 @@ function App() {
 )}
 
 
-        {page === 'Upcoming Tasks' && (
-          <h1>Upcoming Tasks Page</h1>
-        )}
+  {page === 'Upcoming Tasks' && (
+       <div className = 'upcoming-page'>
+          <h1>Upcoming Tasks</h1>
+          <p>Here are the tasks scheduled for upcoming days.</p>
+        
+          <div className="task-list">
+          <h2>My Upcoming Tasks</h2>
 
-        {page === 'Completed Tasks' && (
-          <h1>Completed Tasks Page</h1>
-        )}
+          {upcomingTasks.length === 0 ? (
+              <p>No upcoming tasks!</p>
+              ) : (
+              upcomingTasks.map((item) => (
+              <div className="task-item" key={item.id}>
+              <span className={item.completed ? 'completed' : ''}>
+              {item.title}
+              </span>
 
+              <small>{item.date} | {item.time}</small>
+
+              <button onClick={() => deleteTask(item.id)}>
+              Delete
+              </button>
+            </div>
+            ))
+          )}
+          </div>
+       </div>
+    )}
+
+    {page === 'Completed Tasks' && (
+        <div className="completed-page">
+            <h1>Completed Tasks</h1>
+            <p>Here are all the tasks you've completed.</p>
+
+            <div className="task-list">
+            <h2>My Completed Tasks</h2>
+
+            {completedTasks.length === 0 ? (
+            <p>No completed tasks yet!</p>
+            ) : (
+            completedTasks.map((item) => (
+            <div className="task-item" key={item.id}>
+            <input
+              type="checkbox"
+              checked={item.completed}
+              onChange={() => completeTask(item.id)}
+            />
+
+            <span className="completed">
+              {item.title}
+            </span>
+
+            <small>{item.date} | {item.time}</small>
+
+            <button onClick={() => deleteTask(item.id)}>
+              Delete
+            </button>
+          </div>
+          ))
+        )}
       </div>
-
     </div>
+  )}
+
+  </div>
+
+</div>
   );
 }
 

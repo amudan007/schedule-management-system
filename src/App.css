@@ -180,4 +180,36 @@ body {
   border-bottom: 1px solid #eee;
   font-size: 15px;
 }
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
 
+.task-item input {
+  cursor: pointer;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: #888;
+}
+.task-input input[type="date"],
+.task-input input[type="time"] {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+.upcoming-page > p {
+  color: #777;
+  margin-top: 8px;
+  margin-bottom: 25px;
+}
+.completed-page > p {
+  color: #777;
+  margin-top: 8px;
+  margin-bottom: 25px;
+}
