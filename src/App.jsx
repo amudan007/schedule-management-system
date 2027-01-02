@@ -15,15 +15,35 @@ function App() {
   localStorage.setItem('tasks', JSON.stringify(tasks));
   }, [tasks]);
   
+  const priorityOrder = {
+  High: 1,
+  Medium: 2,
+  Low: 3
+  };
   const today = new Date().toISOString().split('T')[0];
-  const todayTasks = tasks.filter((item) => item.date === today);
-  const upcomingTasks = tasks.filter((item) => item.date > today);
+  
+  const todayTasks = tasks
+  .filter((item) => item.date === today)
+  .sort((a, b) =>
+    (priorityOrder[a.priority || 'Medium'] || 2) -
+    (priorityOrder[b.priority || 'Medium'] || 2)
+  );
+
+  const upcomingTasks = tasks
+  .filter((item) => item.date > today)
+  .sort((a, b) =>
+    (priorityOrder[a.priority || 'Medium'] || 2) -
+    (priorityOrder[b.priority || 'Medium'] || 2)
+  );
+
   const completedTasks = tasks.filter((item) => item.completed === true);
 
   const totalTasks = tasks.length;
   const todaysTaskCount = todayTasks.length;
   const completedTaskCount = completedTasks.length;
   const upcomingTaskCount = upcomingTasks.length;
+
+  const [priority, setPriority] = useState('Medium');
 
   function addTask() {
   if (task.trim() === '') {
@@ -36,12 +56,14 @@ function App() {
   title: task,
   date: date,
   time: time,
+  priority: priority,
   completed: false
   }]);
 
   setTask('');
   setDate('');
   setTime('');
+  setPriority('Medium');
 }
 function completeTask(id) {
   setTasks(
@@ -142,6 +164,14 @@ function deleteTask(id) {
     onChange={(e) => setTime(e.target.value)}
     />
 
+    <select
+    value={priority}
+    onChange={(e) => setPriority(e.target.value)}
+    >
+    <option value="High">High</option>
+    <option value="Medium">Medium</option>
+    <option value="Low">Low</option>
+    </select>
     <button onClick={addTask}>Add Task</button>
     </div>
 
@@ -162,7 +192,7 @@ function deleteTask(id) {
         <span className={item.completed ? 'completed' : ''}>
         {item.title}
         </span>
-
+        <small>Priority: {item.priority || 'Medium'}</small>
         <small>{item.time}</small>
 
         <button onClick={() => deleteTask(item.id)}>
@@ -196,7 +226,7 @@ function deleteTask(id) {
               </span>
 
               <small>{item.date} | {item.time}</small>
-
+              <small>Priority: {item.priority || 'Medium'}</small>
               <button onClick={() => deleteTask(item.id)}>
               Delete
               </button>
@@ -231,7 +261,7 @@ function deleteTask(id) {
             </span>
 
             <small>{item.date} | {item.time}</small>
-
+            <small>Priority: {item.priority || 'Medium'}</small>
             <button onClick={() => deleteTask(item.id)}>
               Delete
             </button>

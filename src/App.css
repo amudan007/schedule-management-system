@@ -213,3 +213,11 @@ body {
   margin-top: 8px;
   margin-bottom: 25px;
 }
+.task-input select {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: white;
+  color: #111;
+  font-size: 14px;
+}
